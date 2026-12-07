@@ -1,8 +1,9 @@
 const FeaturedRepos = [
-    'portfolio',
-    'crypto-dashboard',
-    'Fake-Store-API',
-    'typescript-todo-app'
+    'cinevault',
+    'teamflow',
+    'ai-code-explainer',
+    'ai-agent-mobile',
+    'ai-agent-team'
 ]
 
 // const FeaturedRepos = [
