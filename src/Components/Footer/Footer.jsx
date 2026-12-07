@@ -4,8 +4,10 @@ import logo from '../../Images/Logo.png'
 
 import {SocialLinks}from '../../Contacts/SocialLinks.js'
 
-
 export const Footer = () => {
+
+    const yaer = new Date().getFullYear()
+
     const {github, linkedIn, tg} = SocialLinks
     return (
         <footer className="footer">
@@ -14,13 +16,13 @@ export const Footer = () => {
                     <div className="footer__column">
                         <div className="footer__logo">
                             <img src={logo} alt="logo" />
-                            <h6 class="footer__logo-name">depstor</h6>
+                            <h6 className="footer__logo-name">depstor</h6>
                             <span className="title-h5">depstor.work@gmail.com</span>
                         </div>
                         <span className='title-h5'>Web front-end developer</span>
                     </div>
                     <div className="footer__column">
-                        <span className='title-h5'>© Copyright 2025. Made by depstor</span>
+                        <span className='title-h5'>© Copyright {yaer}. Made by depstor</span>
                     </div>
                     <div className="footer__column">
                         <span className="footer__logo-name">Media</span>

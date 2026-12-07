@@ -1,4 +1,6 @@
 import {motion, AnimatePresence} from 'framer-motion';
+import { NavLink } from 'react-router-dom';
+
 import {SocialLinks}from '../../Contacts/SocialLinks.js'
 
 export const HeaderMobile = ({isMenuOpen, setIsMenuOpen}) => {
@@ -17,18 +19,26 @@ console.log('Mobile',isMenuOpen)
                 >
                     <nav className="header__navigation-mobile">
                         <ul className="header__navigation-menu">
+                            <NavLink to='/'>
                             <li className="header__navigation-links">
-                                <a href="#" className="header__navigation-link" onClick={() => setIsMenuOpen(false)}><span className="hash">#</span>Home</a>
+                                <span className="header__navigation-link" onClick={() => setIsMenuOpen(false)}><span className="hash">#</span>Home</span>
                                 </li>
+                            </NavLink>
+                            <NavLink to='/works'>
                             <li className="header__links">
-                                <a href="#" className="header__navigation-link" onClick={() => setIsMenuOpen(false)}><span className="hash">#</span>Works</a>
+                                <span className="header__navigation-link" onClick={() => setIsMenuOpen(false)}><span className="hash">#</span>Works</span>
                                 </li>
+                            </NavLink>
+                            <NavLink to='/about-me'>
                             <li className="header__links">
-                                <a href="#" className="header__navigation-link" onClick={() => setIsMenuOpen(false)}><span className="hash">#</span>About-me</a>
+                                <span className="header__navigation-link" onClick={() => setIsMenuOpen(false)}><span className="hash">#</span>About-me</span>
                                 </li>
+                            </NavLink>
+                            <NavLink to='/contact'>
                             <li className="header__links">
-                                <a href="#" className="header__navigation-link" onClick={() => setIsMenuOpen(false)}><span className="hash">#</span>Contacts</a>
+                                <span className="header__navigation-link" onClick={() => setIsMenuOpen(false)}><span className="hash">#</span>Contacts</span>
                         </li>
+                        </NavLink>
                         <li>
                     <div className="header__links-socials">
                         <a className="icon__link" href={github} target="blank" className="header__navigation-link">

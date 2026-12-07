@@ -1,16 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import {Header}  from './Components/Header/Header.jsx';
-import {Main} from './Components/Main/Main.jsx';
-import {Form} from './Components/Form/Form.jsx';
-import {Social} from './Components/Social/Social.jsx';
-import {Project} from './Components/Project/Project.jsx';
-import {AboutMe} from './Components/AboutMe/AboutMe.jsx';
-import {Skils}  from './Components/Skils/Skils.jsx';
-import { Contacts } from './Components/Contacts/Contacts.jsx';
 import { Footer } from './Components/Footer/Footer.jsx';
+import { HomePage, About, Contacts, RepoPage  } from './Components/Pages/index.js';
+
+import Spiner from './Components/Spiner/Spiner.jsx';
 
 import './App.scss'
+
+const Works = lazy(() => import('./Components/Pages/Works.jsx')
+  .then(component => ({
+    default: component.Works
+  })
+))
 
 function App() {
 
@@ -30,17 +33,21 @@ function App() {
     }, [])
 
   return (
-    <div className='container'>
-      <Header isMobile={isMobile} />
-      <Form/>
-      <Main/>
-      <Social isMobile={isMobile}/>
-      <Project/>
-      <Skils isMobile={isMobile}/>
-      <AboutMe isMobile={isMobile}/>
-      <Contacts/>
-      <Footer/>
-    </div>
+    <Router>
+      <div className='container'>
+        <Header isMobile={isMobile} />
+          <Suspense fallback={<Spiner/>}>
+            <Routes>
+              <Route path='/' element={ <HomePage isMobile={isMobile}/>} />
+              <Route path='/works' element={<Works/>} />
+              <Route path='/works/:repoId' element={<RepoPage/>} />
+              <Route path='/about-me' element={<About isMobile={isMobile}/>}/>
+              <Route path='/contact' element={<Contacts/>}/>
+            </Routes>
+            </Suspense>
+        <Footer/>
+      </div>
+    </Router>
   )
 }
 

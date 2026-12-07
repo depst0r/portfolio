@@ -1,8 +1,17 @@
 const FeaturedRepos = [
+<<<<<<< HEAD
+    'cinevault',
+    'teamflow',
+    'ai-code-explainer',
+    'ai-agent-mobile',
+    'ai-agent-team'
+=======
+    'ai-code-explainer',
+    'ai-agent-mobile',
+    'ai-code-explainer',
     'portfolio',
     'crypto-dashboard',
-    'Fake-Store-API',
-    'typescript-todo-app'
+>>>>>>> 0212e050eb5db0c0b98f005c9b17031807787151
 ]
 
 // const FeaturedRepos = [
