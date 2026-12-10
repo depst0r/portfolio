@@ -33,7 +33,7 @@ function App() {
     }, [])
 
   return (
-    <Router>
+    <Router basename="/portfolio">
       <div className='container'>
         <Header isMobile={isMobile} />
           <Suspense fallback={<Spiner/>}>

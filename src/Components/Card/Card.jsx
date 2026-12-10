@@ -6,7 +6,7 @@ export const Card = ({repo}) => {
     return (
         <motion.div 
         className="project__card"
-            whileHover={{ scale: 1.2 }}
+            whileHover={{ scale: 0.9 }}
             whileTap={{ scale: 0.8 }}
         >
             <div className="card__images">
@@ -22,9 +22,19 @@ export const Card = ({repo}) => {
                 <div className="card__title">{repo.name}</div>
                 <div className="card__sub title-h6">{repo.license?.name ?? 'No license'}</div>
                 <div className="card__buttons">
-                    <a href={repo.homepage} type='button' target='blank'>Live 🔗</a>
-                    <a href={repo.html_url} type='button' target='blank'>Github</a>
-                    </div>
+                    <a 
+                    href={repo.homepage} 
+                    type='button' 
+                    target='_blank'
+                    onClick={e => e.stopPropagation()}
+                    >Live 🔗</a>
+                    <a 
+                    href={repo.html_url} 
+                    type='button' 
+                    target='_blank'
+                    onClick={e => e.stopPropagation()}
+                    >Github</a>
+                </div>
             </div>
         </motion.div>
         )
